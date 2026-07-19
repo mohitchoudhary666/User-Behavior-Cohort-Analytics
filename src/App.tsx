@@ -10,6 +10,7 @@ import CohortHeatmap from "./components/CohortHeatmap";
 import FunnelChart from "./components/FunnelChart";
 import QueryRunner from "./components/QueryRunner";
 import AIAssistant from "./components/AIAssistant";
+import AcquisitionCharts from "./components/AcquisitionCharts";
 import { 
   TrendingDown, 
   Calendar, 
@@ -20,11 +21,12 @@ import {
   LogOut,
   Sliders,
   HelpCircle,
-  Cpu
+  Cpu,
+  Compass
 } from "lucide-react";
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<"cohort" | "funnel" | "playground">("cohort");
+  const [activeTab, setActiveTab] = useState<"cohort" | "funnel" | "playground" | "acquisition">("cohort");
   const [currentSql, setCurrentSql] = useState<string>(QUERY_TEMPLATES[0].sql);
   const [chatThread, setChatThread] = useState<ChatMessage[]>([]);
 
@@ -208,6 +210,23 @@ You can click **Run Query** in the BigQuery Studio Editor to compile and view th
 
               <button
                 onClick={() => {
+                  setActiveTab("acquisition");
+                  // Use a placeholder query
+                  setCurrentSql(`-- Acquisition Channels and Device category ROI analysis query\nSELECT \n  channelGrouping AS marketing_channel,\n  device.deviceCategory AS device_category,\n  COUNT(DISTINCT fullVisitorId) AS total_visitors,\n  SUM(totals.pageviews) AS total_pageviews,\n  SUM(totals.transactions) AS total_transactions\nFROM \`bigquery-public-data.google_analytics_sample.ga_sessions_*\`\nGROUP BY 1, 2\nORDER BY total_visitors DESC;`);
+                }}
+                className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-all flex-shrink-0 cursor-pointer ${
+                  activeTab === "acquisition"
+                    ? "bg-indigo-600 text-white shadow-sm shadow-indigo-100"
+                    : "text-slate-600 hover:text-slate-950 hover:bg-slate-50"
+                }`}
+                id="acquisition-tab-btn"
+              >
+                <Compass className="w-4 h-4" />
+                Acquisition & Devices
+              </button>
+
+              <button
+                onClick={() => {
                   setActiveTab("playground");
                   setCurrentSql(QUERY_TEMPLATES[0].sql);
                 }}
@@ -236,6 +255,12 @@ You can click **Run Query** in the BigQuery Studio Editor to compile and view th
                 <FunnelChart 
                   data={FUNNEL_DATA} 
                   onExplainClick={() => handleExplainQuery("funnel")}
+                />
+              )}
+
+              {activeTab === "acquisition" && (
+                <AcquisitionCharts 
+                  onExplainClick={(title, promptText) => triggerAiQuery(promptText, currentSql, "explain")}
                 />
               )}
 

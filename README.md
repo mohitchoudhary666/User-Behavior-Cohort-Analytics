@@ -21,20 +21,15 @@ This application is fully client-side and pre-optimized to deploy instantly as a
 
 ## 🖼️ Application Screenshots
 
-### 1. Cohort Retention Heatmap
-*(Insert your screenshot of the cohort survival heatmap grid here)*
-> **Tip:** You can take a screenshot of the active **Cohort Retention** tab in your browser, name it `cohort-heatmap.png`, place it in an `assets/` folder in your repo, and reference it like this:
-> `![Cohort Retention Heatmap](assets/cohort-heatmap.png)`
+To make your GitHub repository stand out, take screenshots of your live app and drop them into an `assets/` folder in the root directory. This README is pre-configured to automatically render them.
 
-### 2. Purchase Funnel Drop-off
-*(Insert your screenshot of the step-by-step conversion funnel here)*
-> **Tip:** Take a screenshot of the **Purchase Funnel** chart showing the conversion drop-offs, name it `purchase-funnel.png`, and reference it here:
-> `![Purchase Funnel](assets/purchase-funnel.png)`
+| Screen / Feature | Preview Placeholder | File Path to Save |
+| :--- | :--- | :--- |
+| **Cohort Retention Heatmap** | `![Cohort Retention Heatmap](assets/cohort-heatmap.png)` | `assets/cohort-heatmap.png` |
+| **Purchase Funnel Drop-off** | `![Purchase Funnel](assets/purchase-funnel.png)` | `assets/purchase-funnel.png` |
+| **BigQuery Studio Playground** | `![BigQuery Playground](assets/playground.png)` | `assets/playground.png` |
 
-### 3. BigQuery Studio Playground
-*(Insert your screenshot of the SQL compiler running query modifiers)*
-> **Tip:** Take a screenshot of the query playground running a customized query with the stats drawer open, and name it `playground.png`:
-> `![BigQuery Playground](assets/playground.png)`
+*Note: Once you save your screen captures with the above filenames in the `assets/` folder, they will immediately display in this file on GitHub!*
 
 ---
 
@@ -69,6 +64,18 @@ npm run build
 ```
 
 This will output lightweight, static HTML/JS/CSS assets inside the `dist/` directory, ready to be hosted anywhere.
+
+---
+
+## ☁️ How to Deploy on Vercel
+
+Since this app is fully optimized for static deployment, you can host it on Vercel in seconds:
+
+1.  Push this codebase to your own **GitHub** account (see instructions below).
+2.  Go to [Vercel](https://vercel.com) and sign in.
+3.  Click **Add New** ➔ **Project**.
+4.  Import your GitHub repository.
+5.  Keep default build settings (Vite is auto-detected) and click **Deploy**!
 
 ---
 
