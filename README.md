@@ -72,18 +72,6 @@ This will output lightweight, static HTML/JS/CSS assets inside the `dist/` direc
 
 ---
 
-## ☁️ How to Deploy on Vercel
-
-Since this app is fully optimized for static deployment, you can host it on Vercel in seconds:
-
-1.  Push this codebase to your own **GitHub** account (see instructions below).
-2.  Go to [Vercel](https://vercel.com) and sign in.
-3.  Click **Add New** ➔ **Project**.
-4.  Import your GitHub repository.
-5.  Keep default build settings (Vite is auto-detected) and click **Deploy**!
-
----
-
 ## 💻 Tech Stack
 
 *   **Framework**: [React 18](https://react.dev/) + [Vite](https://vitejs.dev/) + [TypeScript](https://www.typescriptlang.org/)
