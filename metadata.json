@@ -1,0 +1,6 @@
+{
+  "name": "User Behavior & Cohort Analytics",
+  "description": "An interactive dashboard for cohort retention, purchase funnel conversion, and Google Analytics BigQuery query exploration optimized for Vercel static hosting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
