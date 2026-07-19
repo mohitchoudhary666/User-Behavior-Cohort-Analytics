@@ -65,17 +65,6 @@ npm run build
 
 This will output lightweight, static HTML/JS/CSS assets inside the `dist/` directory, ready to be hosted anywhere.
 
----
-
-## ☁️ How to Deploy on Vercel
-
-Since this app is fully optimized for static deployment, you can host it on Vercel in seconds:
-
-1.  Push this codebase to your own **GitHub** account (see instructions below).
-2.  Go to [Vercel](https://vercel.com) and sign in.
-3.  Click **Add New** ➔ **Project**.
-4.  Import your GitHub repository.
-5.  Keep default build settings (Vite is auto-detected) and click **Deploy**!
 
 ---
 
